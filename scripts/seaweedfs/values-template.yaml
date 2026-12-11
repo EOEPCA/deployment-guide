@@ -1,0 +1,251 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: s3
+  namespace: seaweedfs
+spec:
+  secretName: seaweedfs-s3-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: eoepca-ca-clusterissuer
+  dnsNames:
+  - s3.{{ getenv "INGRESS_HOST" }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: filer
+  namespace: seaweedfs
+spec:
+  secretName: seaweedfs-filer-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: eoepca-ca-clusterissuer
+  dnsNames:
+  - seaweedfs-file.{{ getenv "INGRESS_HOST" }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: admin
+  namespace: seaweedfs
+spec:
+  secretName: seaweedfs-admin-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: eoepca-ca-clusterissuer
+  dnsNames:
+  - seaweedfs-admin.{{ getenv "INGRESS_HOST" }}
+---
+{{- if eq (getenv "ENABLE_SEAWEEDFS_TEST_USERS") "yes" }}
+apiVersion: v1
+kind: Secret
+metadata:
+  namespace: seaweedfs
+  name: s3-admin-user
+type: Opaque
+stringData:
+  adminUser: admin
+  adminPassword: {{ getenv "SEAWEEDFS_ADMIN_USER_PASSWORD" }}
+  readOnlyUser: readonly
+  readOnlyPassword: {{ getenv "SEAWEEDFS_READONLY_USER_PASSWORD" }}
+---
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   namespace: seaweedfs
+#   name: s3-admin-identities
+# type: Opaque
+# stringData:
+#   seaweedfs_s3_config.json: |
+#     {
+#       "identities": [
+#         {
+#           "name": "admin_user",
+#           "credentials": [
+#             {
+#               "accessKey": "admin",
+#               "secretKey": "{{ getenv "SEAWEEDFS_READONLY_USER_PASSWORD" }}"
+#             }
+#           ],
+#           "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+#         },
+#         {
+#           "name": "readonly_user",
+#           "credentials": [
+#             {
+#               "accessKey": "readonly",
+#               "secretKey": "{{ getenv "SEAWEEDFS_READONLY_USER_PASSWORD" }}"
+#             }
+#           ],
+#           "actions": ["Read", "List"]
+#         }
+#       ]
+#     }
+# ---
+{{- end }}
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Seaweed
+metadata:
+  name: seaweed
+  namespace: seaweedfs
+spec:
+  image: chrislusf/seaweedfs:4.57
+  volumeServerDiskCount: 1
+
+  # OPTIONAL. Legacy "one Ingress for everything" helper. When set, the
+  # operator creates a single Ingress exposing the cluster under these
+  # hostnames (you must run an Ingress controller and point DNS at it):
+  #   filer.<hostSuffix>                  -> filer HTTP UI / API
+  #   s3.<hostSuffix>                     -> S3 API (when filer.s3.enabled)
+  #   <name>-volume-<n>.<hostSuffix>      -> each volume server
+  # It also sets each volume server's -publicUrl to <pod>.<hostSuffix> so
+  # clients can reach volume servers directly. Omit this field entirely if you
+  # only access the cluster from inside the cluster, or prefer the per-component
+  # `ingress:` blocks (master.ingress, filer.ingress, ...) for finer control.
+  # hostSuffix: seaweed.example.com
+
+  master:
+    # 3 master Pods => a quorum-based HA control plane. Use 1 for dev.
+    replicas: 1
+    volumeSizeLimitMB: 1024
+
+  volume:
+    replicas: 2
+    requests:
+      # Size of EACH data PVC. This is where storage actually comes from:
+      # Kubernetes dynamically provisions a PersistentVolume of this size from
+      # the default StorageClass and binds it to the volume server's PVC. Set
+      # `storageClassName` here to choose a specific class (e.g. cloud block
+      # storage); see seaweed_v1_seaweed_existing_storage.yaml for binding to
+      # pre-provisioned PVs.
+      storage: 50Gi
+
+  filer:
+    replicas: 2
+    persistence:
+      enabled: true
+      storageClassName: {{ getenv "PERSISTENT_STORAGECLASS" }}
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi
+    # extraArgs:
+    #   - "-iam"
+    #   - "-s3.iam.readOnly=false"
+    config: |
+      [leveldb2]
+      enabled = true
+      dir = "/data/filerldb2"
+
+
+    # Optionally expose the filer HTTP UI / REST API on its own hostname.
+    ingress:
+      enabled: true
+      className: {{ getenv "INGRESS_CLASS" }}
+      host: seaweedfs-filer.{{ getenv "INGRESS_HOST" }}
+      tls:
+        - hosts:
+            - seaweedfs-filer.{{ getenv "INGRESS_HOST" }}
+          secretName: seaweedfs-filer-tls
+
+  s3:
+    replicas: 1
+    iam: true
+    extraArgs:
+      - "-iam"
+      - "-iam.readOnly=false"
+{{- if eq (getenv "ENABLE_SEAWEEDFS_TEST_USERS") "yes" }}
+    # configSecret:
+    #   name: s3-admin-identities
+    #   key: seaweedfs_s3_config.json
+{{- end }}
+    ingress:
+      enabled: true
+      className: {{ getenv "INGRESS_CLASS" }}
+      host: s3.{{ getenv "INGRESS_HOST" }}
+      annotations:
+        # cert-manager: uncomment to have a certificate issued automatically
+        # into the `secretName` below.
+        # cert-manager.io/cluster-issuer: letsencrypt-prod
+        #
+        # S3 clients upload large objects; raise the body size limit so the
+        # ingress controller does not reject multi-part PUTs.
+        nginx.ingress.kubernetes.io/proxy-body-size: "0"
+      tls:
+        - hosts:
+            - s3.{{ getenv "INGRESS_HOST" }}
+          secretName: seaweedfs-s3-tls
+
+  admin:
+{{- if eq (getenv "ENABLE_SEAWEEDFS_TEST_USERS") "yes" }}
+    credentialsSecret:
+      name: s3-admin-user
+{{- end }}
+    ingress:
+      enabled: true
+      className: {{ getenv "INGRESS_CLASS" }}
+      host: seaweedfs-admin.{{ getenv "INGRESS_HOST" }}
+      tls:
+        - hosts:
+            - seaweedfs-admin.{{ getenv "INGRESS_HOST" }}
+          secretName: seaweedfs-admin-tls
+    
+{{- if eq (getenv "ENABLE_SEAWEEDFS_TEST_USERS") "yes" }}
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+  name: s3-admin
+  namespace: seaweedfs
+spec:
+  seaweedRef:
+    name: seaweed
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+  name: s3-admin
+  namespace: seaweedfs
+spec:
+  seaweedRef:
+    name: seaweed
+
+  statements:
+  - sid: "Admin"
+    effect: "Allow"
+    actions: ["s3:*", "iam:*", "sts:*"]
+    resources: ["arn:aws:s3:::*", "arn:aws:s3:::*/*", "arn:aws:iam:::*", "*"]
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+  name: s3-admin
+  namespace: seaweedfs
+spec:
+  seaweedRef:
+    name: seaweed
+
+  policyRef:
+    name: s3-admin
+
+  subjects:
+    - kind: S3Identity
+      name: s3-admin
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+  name: s3-admin
+  namespace: seaweedfs
+spec:
+  seaweedRef:
+    name: seaweed
+
+  identityRef:
+    name: s3-admin
+
+  secretRef:
+    name: s3-admin-key
+{{- end }}
