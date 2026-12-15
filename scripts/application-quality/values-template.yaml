@@ -72,7 +72,11 @@ application-quality:
     enabled: {{ getenv "APP_QUALITY_ENABLE_IAM" "false" }}
     {{- if eq (getenv "APP_QUALITY_ENABLE_IAM" "false") "true" }}
     realm: {{ getenv "REALM" }}
+    {{- if getenv "APP_QUALITY_OIDC_BASE_URL" }}
+    realmBaseUrl: "{{ getenv "APP_QUALITY_OIDC_BASE_URL" }}/realms/{{ getenv "REALM" }}"
+    {{- else }}
     realmBaseUrl: "{{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}/realms/{{ getenv "REALM" }}"
+    {{- end }}
     clientId: {{ getenv "APP_QUALITY_CLIENT_ID" }}
     clientSecret: ""
     postLogoutRedirectUrl: "{{ getenv "HTTP_SCHEME" }}://{{ getenv "APP_QUALITY_PUBLIC_HOST" }}/"

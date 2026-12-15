@@ -12,9 +12,10 @@ check_service_exists "application-quality" "application-quality-api"
 check_service_exists "application-quality" "application-quality-db"
 check_service_exists "application-quality" "application-quality-web"
 
-check_url_status_code "${HTTP_SCHEME}://${APP_QUALITY_PUBLIC_HOST}" "200"
+AQ_URL="${APP_QUALITY_CLI_URL:-${HTTP_SCHEME}://${APP_QUALITY_PUBLIC_HOST}}"
+check_url_status_code "${AQ_URL}" "200"
 
-TOOL_COUNT=$(curl -fsS "${HTTP_SCHEME}://${APP_QUALITY_PUBLIC_HOST}/api/tools/" | jq 'length')
+TOOL_COUNT=$(curl -fsS "${AQ_URL}/api/tools/" | jq 'length')
 if [ "${TOOL_COUNT:-0}" -gt 0 ]; then
     echo "✅ The API lists ${TOOL_COUNT} analysis tools."
 else
@@ -29,7 +30,7 @@ if [ "${APP_QUALITY_ENABLE_SONARQUBE:-false}" = "true" ]; then
 
     if [ "${INGRESS_CLASS:-}" = "apisix" ]; then
         kubectl get apisixroute application-quality-sonarqube-route -n application-quality-sonarqube
-        check_url_status_code "${HTTP_SCHEME}://${APP_QUALITY_PUBLIC_HOST}/sonarqube" "200"
+        check_url_status_code "${AQ_URL}/sonarqube" "200"
     fi
 fi
 
