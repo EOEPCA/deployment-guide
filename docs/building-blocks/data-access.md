@@ -337,7 +337,8 @@ xdg-open https://radiantearth.github.io/stac-browser/#/external/eoapi.${INGRESS_
 
 ## Testing and Validation
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/data-access/data-access.ipynb" target="_blank">Data Access notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 ### 1. Access the Swagger UI
 
@@ -463,6 +464,26 @@ curl -s -X POST "${HTTP_SCHEME}://eoapi.${INGRESS_HOST}/stac/search" \
     ```bash
     kubectl apply -f eoapi/servicemonitor-stac-auth-proxy.yaml
     ```
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 data-access
+```
+
+The <a href="http://localhost:8888/lab/tree/data-access/data-access.ipynb" target="_blank">Data Access notebook</a> demonstrates usage of the Data Access BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/data-access" target="_blank">Data Access tutorial</a> demonstrates deployment and usage of the Data Access BB.
 
 ---
 

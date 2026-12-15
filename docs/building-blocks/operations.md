@@ -330,6 +330,9 @@ Prometheus and Alertmanager are not exposed externally by default. They are reac
 
 These checks cover log collection into Loki, metrics in Grafana, and an alert passing from Prometheus through Alertmanager to Keep and resolving. The temporary alert tests delivery without interrupting an application.
 
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
+
 ### 1. Verify Grafana Datasources
 
 Log in to Grafana and confirm both datasources are configured:
@@ -446,6 +449,26 @@ kubectl delete -f operations-test-alert.yaml
 Repeat the Grafana query; it should return no series. Allow up to five minutes for Alertmanager to expire the removed alert, then refresh Keep and confirm the alert is `resolved`. In unauthenticated mode, rerun the API request above: `OperationsTestAlert` should have `status: resolved`, a recovery time in `endsAt` and `unresolvedCounter: 0`.
 
 Its history remains available for inspection. Leave `Watchdog` firing as the continuous pipeline check.
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 operations
+```
+
+The <a href="http://localhost:8888/lab/tree/operations/operations.ipynb" target="_blank">Operations notebook</a> demonstrates usage of the Operations BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/monitoring/operations" target="_blank">Operations tutorial</a> demonstrates deployment and usage of the Operations BB.
 
 ---
 

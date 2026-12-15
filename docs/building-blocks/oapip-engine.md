@@ -406,7 +406,8 @@ All pods should be `Running` with no `CrashLoopBackOff` or `Error` states.
 
 This walkthrough covers deploying, executing, monitoring, and retrieving results from a sample application.
 
-> **Prefer a notebook?** Run `../../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/oapip/oapip.ipynb" target="_blank">OAPIP Engine Validation notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 #### Initialise Environment
 ```bash
@@ -563,6 +564,29 @@ tail -n 20 ~/celery.log
     ```bash
     squeue -u $USER
     ```
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../../notebooks/run.sh 8888 oapip
+```
+
+The <a href="http://localhost:8888/lab/tree/oapip/oapip.ipynb" target="_blank">Processing (OGC API Processing) notebook</a> demonstrates usage of the Processing OAPIP BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+There are two tutorials that demonstrate deployment and usage of the Processing OAPIP BB with different execution backends:
+
+* <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/processing/calrissian" target="_blank">Tutorial using Calrissian</a> for execution on Kubernetes
+* <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/processing/toil" target="_blank">Tutorial using TOIL</a> for execution on HPC
 
 ---
 

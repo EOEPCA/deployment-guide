@@ -155,7 +155,10 @@ xdg-open "https://auth.${INGRESS_HOST}/realms/${REALM}/account/"
 
 ## Validate
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/iam/iam.ipynb" target="_blank">IAM notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
+
+Automated validation:
 
 ```bash
 bash validation.sh
@@ -218,6 +221,27 @@ curl -k --silent --show-error \
   "${HTTP_SCHEME}://opa.${INGRESS_HOST}/health"
 ```
 
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 iam
+```
+
+The <a href="http://localhost:8888/lab/tree/iam/iam.ipynb" target="_blank">Identity & Access Management notebook</a> demonstrates usage of the IAM BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/iam" target="_blank">Identity & Access Management tutorial</a> demonstrates deployment and usage of the IAM BB.
+
+---
 
 ## Uninstallation
 

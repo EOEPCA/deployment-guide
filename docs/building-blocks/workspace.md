@@ -292,9 +292,10 @@ kubectl apply -f workspace-dependencies/generated-workspace-session-iam-policy.y
 
 ## Validation and Usage
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/workspace/workspace.ipynb" target="_blank">Workspace notebook</a> at `http://localhost:8888`.
-
 After deploying the Workspace Building Block, you can validate and interact with it through a series of checks and tests described below.
+
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 ### Automated Validation
 
@@ -678,6 +679,26 @@ source ~/.eoepca/state
 curl -X DELETE "${HTTP_SCHEME}://workspace-api.${INGRESS_HOST}/workspaces/ws-${KEYCLOAK_TEST_USER}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 workspace
+```
+
+The <a href="http://localhost:8888/lab/tree/workspace/workspace.ipynb" target="_blank">Workspace notebook</a> demonstrates usage of the Workspace BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/workspace" target="_blank">Workspace tutorial</a> demonstrates deployment and usage of the Workspace BB.
 
 ---
 

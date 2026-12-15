@@ -42,6 +42,26 @@ Check the workflow across service boundaries: authenticate, create a workspace, 
 
 For IAM-enabled Data Access, also verify that an unauthorised user cannot write the collection. See [Data Access collection-level access control](./data-access.md#4-collection-level-access-control-iam) for the required roles and ownership rules.
 
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 datacube-access
+```
+
+The <a href="http://localhost:8888/lab/tree/datacube-access/datacube-access.ipynb" target="_blank">Datacube Access notebook</a> demonstrates usage of the Datacube Access BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/datacube-access" target="_blank">Datacube Access tutorial</a> demonstrates deployment and usage of the Datacube Access BB.
+
 ## Further reading
 
 - [STAC Best Practices for Datacube Access](https://github.com/EOEPCA/datacube-access/blob/main/best_practices/stac_best_practices.md)

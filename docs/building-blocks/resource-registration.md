@@ -311,7 +311,8 @@ envsubst < protect-test-user.yaml | kubectl apply -f -
 
 ## Validation and Usage
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/resource-registration/resource-registration.ipynb" target="_blank">Resource Registration notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 ### Automated Validation
 
@@ -770,6 +771,26 @@ kubectl apply -f registration-harvester/generated-stac-browser.yaml
 source ~/.eoepca/state
 xdg-open "${HTTP_SCHEME}://stac-browser.${INGRESS_HOST}"
 ```
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 resource-registration
+```
+
+The <a href="http://localhost:8888/lab/tree/resource-registration/resource-registration.ipynb" target="_blank">Resource Registration notebook</a> demonstrates usage of the Resource Registration BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/registration" target="_blank">Resource Registration tutorial</a> demonstrates deployment and usage of the Resource Registration BB.
 
 ---
 

@@ -242,7 +242,18 @@ kubectl logs -n app-hub deploy/application-hub-hub
 
 Check the [JupyterHub Configuration Reference](https://eoepca.github.io/application-hub-context/configuration/) for more advanced settings and options.
 
-***
+---
+
+## Demonstration
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/app-hub" target="_blank">Application Hub tutorial</a> demonstrates deployment and usage of the Application Hub BB.
+
+---
+
 ## Uninstallation
 
 To uninstall the Application Hub and clean up associated resources:

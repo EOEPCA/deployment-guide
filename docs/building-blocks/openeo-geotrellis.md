@@ -159,6 +159,9 @@ kubectl apply -f openeo-geotrellis/batch-jobs-rbac.yaml
 
 After deploying the OpenEO Engine components, perform the following checks to verify that the system is working as expected.
 
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
+
 ### 1. Automated Validation
 
 ```bash
@@ -171,29 +174,7 @@ This script verifies that:
 - Ingress endpoints return an HTTP 200 status code
 - The batch job service account exists
 
-### 2. Jupyter Notebook
-
-Launch the notebook server:
-
-!!! note
-    This assumes `docker` and `docker-compose` are available.
-
-```bash
-../../../notebooks/run.sh
-```
-
-Open the openeo notebook:
-
-```bash
-xdg-open "http://127.0.0.1:8888/lab/tree/openeo/openeo.ipynb"
-```
-
-Clear the cell outputs and then execute the notebook - which should complete with similar outputs to the reference notebook.
-
-!!! tip
-    Once complete, the notebook server can be quit with Ctrl-C in the terminal.
-
-### 3. Manual Validation
+### 2. Manual Validation
 
 To easily run these commands, we recommend first setting `${INGRESS_HOST}` in your environment:
 
@@ -203,7 +184,7 @@ source ~/.eoepca/state
 
 Use the following commands to interact directly with the APIs:
 
-#### Check API Metadata
+#### 2.1. Check API Metadata
 
 ```bash
 curl -L ${HTTP_SCHEME}://openeo.${INGRESS_HOST}/openeo/1.2/ | jq .
@@ -211,7 +192,7 @@ curl -L ${HTTP_SCHEME}://openeo.${INGRESS_HOST}/openeo/1.2/ | jq .
 
 _Expected output:_ A JSON object containing `api_version`, `backend_version`, `endpoints`, etc.
 
-#### List Collections
+#### 2.2. List Collections
 
 ```bash
 curl -L ${HTTP_SCHEME}://openeo.${INGRESS_HOST}/openeo/1.2/collections | jq .
@@ -219,7 +200,7 @@ curl -L ${HTTP_SCHEME}://openeo.${INGRESS_HOST}/openeo/1.2/collections | jq .
 
 _Expected output:_ A JSON object with a `collections` array listing available collections, such as the sample collection `TestCollection-LonLat16x16`.
 
-#### List Processes
+#### 2.3. List Processes
 
 ```bash
 curl -L ${HTTP_SCHEME}://openeo.${INGRESS_HOST}/openeo/1.2/processes | jq .
@@ -473,7 +454,7 @@ ds = xarray.load_dataset("original.nc")
 print(ds)
 ```
 
-For multi-step processing chains, band mathematics, and other process-graph building blocks, see the [Jupyter Notebook](#2-jupyter-notebook) linked above.
+For multi-step processing chains, band mathematics, and other process-graph building blocks, see the [Jupyter Notebook](#notebook) in the [Demonstration](#demonstration) section.
 
 #### Clean Up
 
@@ -486,6 +467,28 @@ exit()
 ```bash
 deactivate
 ```
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../../notebooks/run.sh 8888 openeo-geotrellis
+```
+
+The <a href="http://localhost:8888/lab/tree/openeo-geotrellis/openeo-geotrellis.ipynb" target="_blank">openEO GeoTrellis notebook</a> demonstrates usage of the openEO GeoTrellis BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/processing/openeo-geotrellis" target="_blank">openEO GeoTrellis tutorial</a> demonstrates deployment and usage of the openEO GeoTrellis BB.
+
+---
 
 ## Uninstallation
 

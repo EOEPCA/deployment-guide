@@ -347,9 +347,10 @@ Run the _MLOps_ tests from the system test suite.
 
 ### 3. Basic Usage Walkthrough
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/mlops/mlops.ipynb" target="_blank">MLOps notebook</a> at `http://localhost:8888`.
-
 This section walks you through a minimal scenario of creating a GitLab project, tagging it for discovery in SharingHub, and running a simple MLflow training job.
+
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below.
 
 #### 3.1 Create a New GitLab Project
 
@@ -493,6 +494,20 @@ This section walks you through a minimal scenario of creating a GitLab project, 
 
     !!! note
         If you don't see the run, but the script ran successfully, check that you are logged into the SharingHub via Gitlab and that the project is correctly tagged. Refresh the browser view if necessary.
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 mlops
+```
+
+The <a href="http://localhost:8888/lab/tree/mlops/mlops.ipynb" target="_blank">MLOps notebook</a> demonstrates usage of the MLOps BB.
 
 ---
 

@@ -171,7 +171,8 @@ bash validation.sh
 
 ## Usage
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/notification-automation/notification-automation.ipynb" target="_blank">Notification and Automation notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 Follow **Send a GitHub webhook** and **Optional: email a CloudEvent** for an end-to-end notification workflow. The email step requires an SMTP server and a recipient inbox. The remaining examples show other sources, filters and subscribers.
 
@@ -615,6 +616,28 @@ kubectl logs -n notifications -l serving.knative.dev/service=slack-notifier -c u
     ```
 
     You should see one `Request Received` line per test event. If you see a flood of them, the function is looping on its own responses - delete the trigger, switch to a filtered one as above, or remove the response from `func.py`.
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 notification-automation
+```
+
+The <a href="http://localhost:8888/lab/tree/notification-automation/notification-automation.ipynb" target="_blank">Notification & Automation notebook</a> demonstrates usage of the Notification & Automation BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/notification-automation" target="_blank">Notification & Automation tutorial</a> demonstrates deployment and usage of the Notification & Automation BB.
+
+---
 
 ## Uninstallation
 

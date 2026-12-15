@@ -204,7 +204,8 @@ The deployment can be tested using the openEO Web Editor as a client - either th
 
 The example below loads the `sentinel-2-iceland` collection from [eoAPI](./data-access.md#load-sample-collection) - deploy that Building Block and run its `ingest.sh` for that collection first, or the job will fail to find any data.
 
-> **Prefer a notebook?** Run `../../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/openeo-argo/openeo-argo.ipynb" target="_blank">OpenEO ArgoWorkflows notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 **Submit and monitor a job:**
 
@@ -273,6 +274,26 @@ The chart also supports (all optional, left unconfigured by this guide):
 
 - **Basic-auth protected STAC catalogues** - `global.env.stacApiSecret` references an existing Secret with `username`/`secret` keys.
 - **S3/Icechunk output storage and EODAG DESP access for the executor** - `global.env.executorSecret` references an existing Secret with AWS and EODAG credentials, and `global.env.awsEndpointUrl`/`eodagDedlPriority`/`icechunkS3*` control the connection. See the [chart README](https://github.com/eodcgmbh/charts/tree/main/eodc/openeo-argo) for the full parameter list.
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../../notebooks/run.sh 8888 openeo-argo
+```
+
+The <a href="http://localhost:8888/lab/tree/openeo-argo/openeo-argo.ipynb" target="_blank">openEO Argo (Dask) notebook</a> demonstrates usage of the openEO Argo (Dask) BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/processing/openeo-argo" target="_blank">openEO Argo (Dask) tutorial</a> demonstrates deployment and usage of the openEO Argo (Dask) BB.
 
 ---
 

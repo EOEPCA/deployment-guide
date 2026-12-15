@@ -171,7 +171,8 @@ For minimal non-IAM deployments, use the public catalogue only:
 
 ## Validation and Operation
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/resource-discovery/resource-discovery.ipynb" target="_blank">Resource Discovery notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 ### 1. Automated Validation (Optional Script)
 
@@ -413,6 +414,26 @@ kubectl get pods -n resource-discovery
 
 - All pods should be in `Running` state.
 - No pods should be stuck in `CrashLoopBackOff` or `Error`.
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 resource-discovery
+```
+
+The <a href="http://localhost:8888/lab/tree/resource-discovery/resource-discovery.ipynb" target="_blank">Resource Discovery notebook</a> demonstrates usage of the Resource Discovery BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/discovery" target="_blank">Resource Discovery tutorial</a> demonstrates deployment and usage of the Resource Discovery BB.
 
 ---
 

@@ -336,7 +336,8 @@ kubectl get apisixroute -n application-quality-sonarqube
 
 ## Usage Instructions
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/application-quality/application-quality.ipynb" target="_blank">Application Quality notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 ### 1. Accessing the Web Portal
 
@@ -429,6 +430,26 @@ helm upgrade application-quality reference-repo/application-quality-reference-de
 
 ---
 
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 application-quality
+```
+
+The <a href="http://localhost:8888/lab/tree/application-quality/application-quality.ipynb" target="_blank">Application Quality notebook</a> demonstrates usage of the Application Quality BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/monitoring/application-quality" target="_blank">Application Quality tutorial</a> demonstrates deployment and usage of the Application Quality BB.
+
+---
+
 ## Uninstallation
 
 To remove the core Application Quality components:
@@ -452,7 +473,6 @@ helm uninstall application-quality-sonarqube -n application-quality-sonarqube
 helm uninstall application-quality-sonarqube-db -n application-quality-sonarqube
 kubectl delete namespace application-quality-sonarqube
 ```
-
 
 ---
 

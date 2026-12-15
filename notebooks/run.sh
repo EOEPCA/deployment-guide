@@ -8,7 +8,21 @@ export PUSER="$(id -un)"
 export PUID="$(id -u)"
 export PGID="$(id -g)"
 
+# Handle command-line
+#
+# Port to expose for Jupyter
 export EXPOSE_PORT="${1:-8888}"
+#
+# Notebook directory or path (relative to examples/) to open in Jupyter
+NOTEBOOK="${2:-}"
+if [ -n "${NOTEBOOK}" ]; then
+  if [[ "${NOTEBOOK}" != *.ipynb ]]; then
+    NOTEBOOK="${NOTEBOOK}/${NOTEBOOK}.ipynb"
+  fi
+  NOTEBOOK_PATH="/lab/tree/${NOTEBOOK}"
+else
+  NOTEBOOK_PATH="/"
+fi
 
 COMPOSE_FILE="jupyterlab/docker-compose.yml"
 
@@ -51,7 +65,7 @@ fi
     echo "Waiting for Jupyter on port ${EXPOSE_PORT}..."
     sleep 2
   done
-  xdg-open "http://localhost:${EXPOSE_PORT}"
+  xdg-open "http://localhost:${EXPOSE_PORT}${NOTEBOOK_PATH}"
 ) &
 
 ${DOCKER_COMPOSE_CMD} -f "${COMPOSE_FILE}" up --build

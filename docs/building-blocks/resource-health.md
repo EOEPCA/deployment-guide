@@ -268,7 +268,8 @@ bash validation.sh
 
 ## Usage
 
-> **Prefer a notebook?** Run `../../notebooks/run.sh` and open the <a href="http://localhost:8888/lab/tree/resource-health/health.ipynb" target="_blank">Resource Health notebook</a> at `http://localhost:8888`.
+> **Prefer a notebook?**<br>
+> See the [Demonstration Notebook](#notebook) section below. A [Tutorial](#tutorial) is also available.
 
 Load the saved deployment settings before running the commands below:
 
@@ -525,6 +526,28 @@ helm upgrade resource-health eoepca/resource-health-reference-deployment \
 5. Click **Create** to register the health check
 
 The check will immediately appear in the dashboard and begin running according to its schedule.
+
+---
+
+## Demonstration
+
+### Notebook
+
+We have a suite of example Jupyter notebooks than can be run locally...
+
+```bash
+../../notebooks/run.sh 8888 resource-health
+```
+
+The <a href="http://localhost:8888/lab/tree/resource-health/resource-health.ipynb" target="_blank">Resource Health notebook</a> demonstrates usage of the Resource Health BB.
+
+### Tutorial
+
+We have a suite of web-based interactive tutorials that can be run locally using `localcoda` as described in the <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1#running-on-localcoda" target="_blank">README (Running on localcoda)</a>.
+
+The <a href="https://github.com/EOEPCA/eoepca-killercoda/tree/eoepca-2.1/monitoring/resource-health" target="_blank">Resource Health tutorial</a> demonstrates deployment and usage of the Resource Health BB.
+
+---
 
 ## Uninstallation
 
