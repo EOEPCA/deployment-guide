@@ -199,6 +199,11 @@ function check_object_store_accessible() {
 }
 
 function check_oidc_provider_accessible() {
+    if [ -n "${KEYCLOAK_CLI_URL:-}" ] && [ -n "${REALM:-}" ]; then
+        validate_url "${KEYCLOAK_CLI_URL}/realms/${REALM}"
+        return
+    fi
+
     if [ -z "$OIDC_ISSUER_URL" ]; then
 
         if [ -z "$KEYCLOAK_HOST" ]; then
@@ -212,7 +217,7 @@ function check_oidc_provider_accessible() {
         if [ -n "$KEYCLOAK_HOST" ] && [ -n "$REALM" ]; then
             OIDC_ISSUER_URL="$HTTP_SCHEME://${KEYCLOAK_HOST}/realms/${REALM}"
             add_to_state_file "OIDC_ISSUER_URL" "$OIDC_ISSUER_URL"
-            validate_url "$OIDC_ISSUER_URL"
+            validate_url "$OIDC_ISSUER_URL" || return 1
 
             echo "✅ OIDC_ISSUER_URL is set to $OIDC_ISSUER_URL"
             return 0
@@ -229,7 +234,7 @@ function check_oidc_provider_accessible() {
 
     fi
 
-    validate_url "$OIDC_ISSUER_URL"
+    validate_url "$OIDC_ISSUER_URL" || return 1
     echo "✅ You have set the OIDC_ISSUER_URL environment variable."
 }
 

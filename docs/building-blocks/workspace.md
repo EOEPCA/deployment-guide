@@ -90,6 +90,8 @@ During the script execution, you will be prompted to provide:
 
 ### 2. Apply Kubernetes Secrets
 
+If the Workspace pipeline cannot reach the public Keycloak host, set [`KEYCLOAK_SERVICE_URL`](iam/main-iam.md#configure) in `~/.eoepca/state` before creating its credentials.
+
 Run the script to create the necessary Kubernetes secrets.
 
 ```bash

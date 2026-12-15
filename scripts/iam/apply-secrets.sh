@@ -52,11 +52,12 @@ kubectl create secret generic postgresql \
   --from-literal=postgres-password="$KEYCLOAK_POSTGRES_PASSWORD" \
   --namespace iam --dry-run=client -o yaml | kubectl apply -f -
 
+provider_url="${KEYCLOAK_SERVICE_URL:-${HTTP_SCHEME}://${KEYCLOAK_HOST}}"
 KEYCLOAK_PROVIDER_CREDENTIALS=$(cat <<EOF
 {
   "client_id": "crossplane-keycloak-provider",
   "client_secret": "$IAM_KEYCLOAK_PROVIDER_CLIENT_SECRET",
-  "url": "${HTTP_SCHEME}://${KEYCLOAK_HOST}",
+  "url": "$provider_url",
   "base_path": "",
   "realm": "$REALM"
 }
@@ -67,7 +68,7 @@ for namespace in iam iam-management; do
   kubectl create secret generic keycloak-provider \
     --from-literal=client_id="crossplane-keycloak-provider" \
     --from-literal=client_secret="$IAM_KEYCLOAK_PROVIDER_CLIENT_SECRET" \
-    --from-literal=url="${HTTP_SCHEME}://${KEYCLOAK_HOST}" \
+    --from-literal=url="$provider_url" \
     --from-literal=base_path="" \
     --from-literal=realm="$REALM" \
     --from-literal=credentials="$KEYCLOAK_PROVIDER_CREDENTIALS" \

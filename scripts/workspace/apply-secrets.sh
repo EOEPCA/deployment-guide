@@ -21,8 +21,9 @@ kubectl create secret generic workspace-pipeline-keycloak-client \
   --namespace iam-management \
   --dry-run=client -o yaml | kubectl apply -f -
 
+pipeline_url="${KEYCLOAK_SERVICE_URL:-${HTTP_SCHEME}://${KEYCLOAK_HOST}}"
 kubectl create secret generic workspace-pipeline-client \
-  --from-literal=credentials="{\"client_id\":\"$WORKSPACE_PIPELINE_CLIENT_ID\",\"client_secret\":\"$WORKSPACE_PIPELINE_CLIENT_SECRET\",\"url\":\"$HTTP_SCHEME://$KEYCLOAK_HOST\",\"base_path\":\"\",\"realm\":\"$REALM\"}" \
+  --from-literal=credentials="{\"client_id\":\"$WORKSPACE_PIPELINE_CLIENT_ID\",\"client_secret\":\"$WORKSPACE_PIPELINE_CLIENT_SECRET\",\"url\":\"$pipeline_url\",\"base_path\":\"\",\"realm\":\"$REALM\"}" \
   --namespace workspace \
   --dry-run=client -o yaml | kubectl apply -f -
 

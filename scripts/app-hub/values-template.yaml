@@ -24,8 +24,13 @@ jupyterhub:
       OAUTH_LOGOUT_REDIRECT_URL: {{ getenv "HTTP_SCHEME" }}://{{ getenv "APPHUB_PUBLIC_HOST" }}/hub/home
       OAUTH2_USERNAME_KEY: "preferred_username"
 
+{{- if getenv "KEYCLOAK_SERVICE_URL" }}
+      OAUTH2_USERDATA_URL: {{ getenv "KEYCLOAK_SERVICE_URL" }}/realms/{{ getenv "REALM" }}/protocol/openid-connect/userinfo
+      OAUTH2_TOKEN_URL: {{ getenv "KEYCLOAK_SERVICE_URL" }}/realms/{{ getenv "REALM" }}/protocol/openid-connect/token
+{{- else }}
       OAUTH2_USERDATA_URL: {{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}/realms/{{ getenv "REALM" }}/protocol/openid-connect/userinfo
       OAUTH2_TOKEN_URL: {{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}/realms/{{ getenv "REALM" }}/protocol/openid-connect/token
+{{- end }}
       OAUTH2_AUTHORIZE_URL: {{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}/realms/{{ getenv "REALM" }}/protocol/openid-connect/auth
 
       OAUTH_CLIENT_ID:

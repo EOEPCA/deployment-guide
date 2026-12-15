@@ -9,8 +9,13 @@ iam: &iam
   keycloak:
     enabled: true
     createRoute: true
-    url: &kcurl "{{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}"
+{{- if getenv "KEYCLOAK_SERVICE_URL" }}
+    url: &serviceUrl {{ getenv "KEYCLOAK_SERVICE_URL" | quote }}
+    internalUrl: *serviceUrl
+{{- else }}
+    url: "{{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}"
     internalUrl: "http://iam-keycloak-operator-service.iam.svc.cluster.local:8080"
+{{- end }}
     hosts:
       - {{ getenv "KEYCLOAK_HOST" | quote }}
     paths:
@@ -149,7 +154,10 @@ keycloak-operator:
     http:
       tlsSecret: *tlsSecretRef
     hostname:
-      hostname: *kcurl
+      hostname: "{{ getenv "HTTP_SCHEME" }}://{{ getenv "KEYCLOAK_HOST" }}"
+{{- if getenv "KEYCLOAK_SERVICE_URL" }}
+      backchannelDynamic: true
+{{- end }}
     ingress:
       enabled: false
     proxy:

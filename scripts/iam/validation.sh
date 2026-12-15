@@ -2,6 +2,7 @@
 source ../common/utils.sh
 source ../common/validation-utils.sh
 source ~/.eoepca/state
+keycloak_url="${KEYCLOAK_CLI_URL:-${HTTP_SCHEME}://${KEYCLOAK_HOST}}"
 
 echo "🔍 Validating IAM deployment..."
 
@@ -50,7 +51,7 @@ ACCESS_TOKEN=$( \
     --data-urlencode "password=${KEYCLOAK_ADMIN_PASSWORD}" \
     -d "grant_type=password" \
     -d "client_id=admin-cli" \
-    "${HTTP_SCHEME}://${KEYCLOAK_HOST}/realms/master/protocol/openid-connect/token" | jq -r '.access_token' \
+    "${keycloak_url}/realms/master/protocol/openid-connect/token" | jq -r '.access_token' \
 )
 
 if [ -z "$ACCESS_TOKEN" ] || [ "$ACCESS_TOKEN" = "null" ]; then
@@ -62,7 +63,7 @@ fi
 REALM_EXISTS=$(curl -k --silent --show-error \
   -X GET \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  "${HTTP_SCHEME}://${KEYCLOAK_HOST}/admin/realms/${REALM}" \
+  "${keycloak_url}/admin/realms/${REALM}" \
   -o /dev/null -w '%{http_code}')
 
 if [ "$REALM_EXISTS" -eq 200 ]; then
@@ -76,7 +77,7 @@ OPA_CLIENT_UUID="$( \
   curl -k --silent --show-error \
     -X GET \
     -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-    "${HTTP_SCHEME}://${KEYCLOAK_HOST}/admin/realms/${REALM}/clients" \
+    "${keycloak_url}/admin/realms/${REALM}/clients" \
     | jq -r --arg client_id "${OPA_CLIENT_ID:-opa}" '.[] | select(.clientId == $client_id) | .id' \
 )"
 
@@ -95,7 +96,7 @@ USER_TOKEN_RESPONSE=$( \
     -d "grant_type=password" \
     -d "client_id=admin-cli" \
     -d "scope=openid" \
-    "${HTTP_SCHEME}://${KEYCLOAK_HOST}/realms/${REALM}/protocol/openid-connect/token" \
+    "${keycloak_url}/realms/${REALM}/protocol/openid-connect/token" \
 )
 USER_ACCESS_TOKEN=$(echo "$USER_TOKEN_RESPONSE" | jq -r '.access_token')
 

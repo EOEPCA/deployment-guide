@@ -44,6 +44,8 @@ cd deployment-guide/scripts/app-hub
 
 **Validate your environment:**
 
+If the shell or Hub pods cannot reach the public Keycloak host, set the [optional Keycloak URLs](iam/main-iam.md#configure) before checking prerequisites. The check uses `KEYCLOAK_CLI_URL` when set. The Hub uses `KEYCLOAK_SERVICE_URL` for token and user information requests. Browser login still uses the public host.
+
 Run the validation script to ensure all prerequisites are met:
 ```bash
 bash check-prerequisites.sh

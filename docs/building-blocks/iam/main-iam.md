@@ -24,6 +24,13 @@ bash check-prerequisites.sh
 
 ## Configure
 
+By default, the scripts use the public Keycloak URL. If the cluster or the machine running the scripts cannot reach it, set either of these optional base URLs in `~/.eoepca/state` before configuration. Omit the trailing slash and realm path.
+
+- `KEYCLOAK_SERVICE_URL` is the address reachable from pods. It enables dynamic backchannel URLs and lets APISIX and Crossplane reach Keycloak internally.
+- `KEYCLOAK_CLI_URL` is the address reachable from the shell running the checks.
+
+Keep `KEYCLOAK_HOST` set to the public hostname for browser logins and the token issuer.
+
 ```bash
 bash configure-iam.sh
 ```
