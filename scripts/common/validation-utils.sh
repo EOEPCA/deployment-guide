@@ -9,7 +9,7 @@ function check_pods_running() {
     local expected_count="$3"
     local running_count
 
-    running_count=$(kubectl get pods -n "$namespace" -l "$label_selector" --field-selector=status.phase=Running 2>/dev/null | grep -c 'Running')
+    running_count=$(kubectl get pods -n "$namespace" -l "$label_selector" --field-selector=status.phase=Running 2>/dev/null | grep -c 'Running' || true)
 
     if [ "$running_count" -ge "$expected_count" ]; then
         echo "✅ $running_count pod(s) with label '$label_selector' are running."
@@ -64,7 +64,10 @@ function check_url_status_code() {
     fi
 
     local actual_code
-    actual_code=$(curl ${basic_auth} ${curl_redirect} -k -s -o /dev/null -w "%{http_code}" "$url")
+    if ! actual_code=$(curl ${basic_auth} ${curl_redirect} -k -sS -o /dev/null -w "%{http_code}" "$url"); then
+        echo "❌ Could not reach '$url'."
+        return 1
+    fi
 
     if [ "$actual_code" -eq "$expected_code" ]; then
         echo "✅ URL '$url' returned expected HTTP status code $expected_code."

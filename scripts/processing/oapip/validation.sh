@@ -6,6 +6,8 @@ if [ -z "$OIDC_OAPIP_ENABLED" ]; then
     ask "OIDC_OAPIP_ENABLED" "Do you want to enable authentication using the IAM Building Block?" "true" is_boolean
 fi
 
+set -e
+
 check_pods_running "processing" "app.kubernetes.io/name=zoo-project-dru-kubeproxy" 1
 check_pods_running "processing" "app=zoo-project-dru-postgresql" 1
 check_pods_running "processing" "app.kubernetes.io/instance=zoo-project-dru" 2

@@ -134,6 +134,7 @@ kind: Ingress
 metadata:
   name: $TEST_INGRESS_NAME
 spec:
+  ingressClassName: $INGRESS_CLASS
   rules:
     - host: $TEST_HOST
       http:
@@ -152,14 +153,15 @@ sleep 30 # Give some time for ingress rules to propagate
 
 # Try to curl the service (requires external reachability)
 echo "   Attempting to curl http://$TEST_HOST ..."
-curl_output=$(curl -sk --max-time 10 "http://$TEST_HOST" || true)
-if [ -z "$curl_output" ]; then
-  echo "WARNING: Could not reach the ingress endpoint. This can happen if:"
+if http_code=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "http://$TEST_HOST") && [ "$http_code" = 200 ]; then
+  echo "Ingress responded successfully (HTTP 200)."
+  ingress_status=0
+else
+  ingress_status=1
+  echo "WARNING: Ingress check failed (HTTP $http_code, expected 200). This can happen if:"
   echo "  - Your load balancer and DNS aren't yet fully set up."
   echo "  - The script is running from an environment without external routing to the cluster."
   echo "  - The Ingress isn't properly exposed externally."
-else
-  echo "Ingress responded successfully (HTTP content received)."
 fi
 
 ##################################
@@ -223,3 +225,5 @@ while true; do
   fi
   sleep 2
 done
+
+exit "$ingress_status"

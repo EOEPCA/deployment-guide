@@ -1,7 +1,7 @@
 #!/bin/bash
 source ../../common/utils.sh
 source ../../common/validation-utils.sh
-
+set -e
 
 check_pods_running "openeo-geotrellis" "app.kubernetes.io/instance=openeo-geotrellis-sparkoperator" 2
 check_pods_running "openeo-geotrellis" "app.kubernetes.io/instance=openeo-geotrellis-zookeeper" 1

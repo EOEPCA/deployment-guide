@@ -1,6 +1,7 @@
 #!/bin/bash
 source ../common/utils.sh
 source ../common/validation-utils.sh
+set -e
 
 check_pods_running "minio" "release=minio" 2
 
@@ -13,6 +14,7 @@ check_url_status_code "$HTTP_SCHEME://console-minio.$INGRESS_HOST" "200"
 
 check_pvc_bound "minio" "export-minio-0"
 check_pvc_bound "minio" "export-minio-1"
+set +e
 
 echo
 
