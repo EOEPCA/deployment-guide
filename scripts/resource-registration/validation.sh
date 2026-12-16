@@ -2,6 +2,7 @@
 source ../common/utils.sh
 source ../common/validation-utils.sh
 source "$HOME/.eoepca/state"
+set -e
 
 if [[ "${1:-}" == "stac-only" ]]; then
   check_deployment_ready "resource-registration" "registration-harvester-worker-stac"
