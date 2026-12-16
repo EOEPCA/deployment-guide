@@ -3,14 +3,18 @@ source ../common/utils.sh
 source ../common/validation-utils.sh
 source "$HOME/.eoepca/state"
 
-check_pods_running "resource-registration" "" 6
+if [[ "${1:-}" == "stac-only" ]]; then
+  check_deployment_ready "resource-registration" "registration-harvester-worker-stac"
+else
+  check_pods_running "resource-registration" "" 6
+  check_service_exists "resource-registration" "registration-harvester-worker-landsat-service"
+  check_service_exists "resource-registration" "registration-harvester-worker-sentinel-service"
+fi
 
 check_service_exists "resource-registration" "registration-api-service"
 check_service_exists "resource-registration" "registration-harvester-bpm-engine-postgres-hl"
 check_service_exists "resource-registration" "registration-harvester-bpm-engine-operaton"
 check_service_exists "resource-registration" "registration-harvester-bpm-engine-postgres"
-check_service_exists "resource-registration" "registration-harvester-worker-landsat-service"
-check_service_exists "resource-registration" "registration-harvester-worker-sentinel-service"
 check_service_exists "resource-registration" "registration-harvester-worker-stac-service"
 
 if [ "${INGRESS_CLASS:-}" == "apisix" ]; then

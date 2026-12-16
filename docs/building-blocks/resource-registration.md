@@ -98,6 +98,7 @@ During the script execution, you will be prompted to provide:
     - **`RESOURCE_REGISTRATION_PROTECTED_TARGETS`**: Whether the Resource Registration target services for resource registration (e.g. Resource Discovery, eoAPI) are themselves protected via OIDC authentication. In this case the Resource Registration (API and harvester) must act as OIDC clients to authenticate against these services.
         - *Default*: `yes`
         - Independent of `RESOURCE_REGISTRATION_ENABLE_OIDC` and works with `nginx` too - it only controls outbound authentication to target services, not the Resource Registration ingress itself.
+    - **`KEYCLOAK_SERVICE_URL`** optionally sets the internal Keycloak base URL for token requests from the Registration API. By default the API uses `${HTTP_SCHEME}://${KEYCLOAK_HOST}`.
     - **`RESOURCE_REGISTRATION_IAM_CLIENT_ID`**: The Client ID used both for ingress protection of Resource Registration services, and for Resource Registration to authenticate against protected target services. The associated `CLIENT_SECRET` will be generated.
         - *Default*: `resource-registration`
 
@@ -320,6 +321,8 @@ Run the validation script to verify the deployment:
 ```bash
 bash validation.sh
 ```
+
+If you deployed only the STAC worker, run `bash validation.sh stac-only` to skip the Landsat and Sentinel worker checks.
 
 ### Access Points
 

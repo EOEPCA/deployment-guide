@@ -194,12 +194,8 @@ kubectl logs -n application-quality -l app.kubernetes.io/component=web --tail=20
 
 ### 4. Initialise the Tool and Pipeline Catalogue
 
-The backend image `2026-08-31a` creates its admin account before database migrations and bundles two
-pipelines referencing user ID `1`. On a fresh database, admin creation and catalogue loading fail.
-Restart the API after migrations to create the first admin user and load the catalogue.
-The API only responds once its migrations have run, so wait for it before restarting.
-This upstream image defect still needs correction; restarting does not repair missing fixture
-owners in an existing database.
+On a fresh install, the 2.1.0 backend tries to create its admin account before applying database migrations.
+Wait for the API to respond, then restart it once to create the account and check the catalogue.
 
 ```bash
 source ~/.eoepca/state
@@ -211,7 +207,10 @@ curl --fail --show-error --silent --retry 30 --retry-all-errors --retry-delay 2 
   "${HTTP_SCHEME}://${APP_QUALITY_PUBLIC_HOST}/api/tools/" | jq
 ```
 
-This lists the analysis tools - Bandit, Flake8, Pylint, Ruff, Trivy and the notebook and Application Package validators. An empty list means the initialisation has not completed; check the API logs.
+This lists the analysis tools - Bandit, Flake8, Pylint, Ruff, Trivy and the notebook and Application Package validators.
+
+!!! warning "Empty catalogue on a fresh install"
+    Two bundled pipelines in 2.1.0 reference user IDs `1` and `15`. If either user is missing, the catalogue fails to load. Check the API logs for a foreign key error. Restarting the API cannot restore a missing pipeline owner.
 
 ---
 
